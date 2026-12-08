@@ -31,7 +31,7 @@
             data = JSON.parse(decodeURIComponent(escape(atob(b))));
           }
           for (var k in data) {
-            if (/^vp_[a-z_]+$/.test(k) && k !== 'vp_demo_db' && typeof data[k] === 'string' && localStorage.getItem(k) === null) {
+            if (/^(vp_[a-z_]+|versatyl\.filters)$/.test(k) && k !== 'vp_demo_db' && typeof data[k] === 'string' && localStorage.getItem(k) === null) {
               localStorage.setItem(k, data[k]);
             }
           }
