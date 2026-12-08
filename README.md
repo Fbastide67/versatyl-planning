@@ -2,7 +2,7 @@
 
 Planning d'équipe façon Skello, aux couleurs de la DA Versatyl : planning par personne, deadlines, tâches, registre du personnel et rappels sur téléphone.
 
-**Site en ligne :** https://fbastide67.github.io/versatyl-planning/
+**Site en ligne :** https://planning.versatyl.fr/
 
 ## Fonctionnalités
 

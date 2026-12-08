@@ -15,7 +15,7 @@ export const CONFIG = {
   vapidPublicKey: 'BBwwklro244TvQxe_OuYXO1XkTpdvuM9tpaRDRilGWNexE-xS4zWkWQsPXFXO5mXEYJ0ZqNZ7BzW4m3lTXFnLMI',
 
   // Adresse publique du site (utilisée dans les liens des notifications)
-  siteUrl: 'https://fbastide67.github.io/versatyl-planning/',
+  siteUrl: 'https://planning.versatyl.fr/',
 
   // Canaux du plan de com (une ligne chacun dans le planning « Plan de com »)
   channels: ['Instagram', 'TikTok', 'Facebook', 'LinkedIn', 'YouTube', 'Newsletter', 'Site web', 'Presse'],
