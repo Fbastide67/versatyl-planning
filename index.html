@@ -17,6 +17,39 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/app.css">
   <script>
+    // Reprise de la session de l'ancienne adresse (fbastide67.github.io/versatyl-planning) :
+    // un aller-retour unique par la page pont fbastide67.github.io/versatyl-session
+    (function () {
+      var BRIDGE = 'https://fbastide67.github.io/versatyl-session/';
+      try {
+        var h = location.hash;
+        if (h.indexOf('#vp-migrate=') === 0) {
+          var parts = h.slice(12).split('&r=');
+          var data = {};
+          if (parts[0] && parts[0] !== 'none') {
+            var b = parts[0].replace(/-/g, '+').replace(/_/g, '/');
+            data = JSON.parse(decodeURIComponent(escape(atob(b))));
+          }
+          for (var k in data) {
+            if (/^vp_[a-z_]+$/.test(k) && k !== 'vp_demo_db' && typeof data[k] === 'string' && localStorage.getItem(k) === null) {
+              localStorage.setItem(k, data[k]);
+            }
+          }
+          localStorage.setItem('vp_migrated', '1');
+          var back = parts[1] ? decodeURIComponent(parts[1]) : '';
+          history.replaceState(null, '', location.pathname + (/^#\/[\w\-/?=&%.]*$/.test(back) ? back : ''));
+        } else if (location.hostname === 'planning.versatyl.fr'
+                   && localStorage.getItem('vp_token') === null
+                   && localStorage.getItem('vp_migrated') === null) {
+          localStorage.setItem('vp_migrated', '1');
+          if (localStorage.getItem('vp_migrated') === '1') {
+            location.replace(BRIDGE + '#r=' + encodeURIComponent(h));
+          }
+        }
+      } catch (e) {
+        try { localStorage.setItem('vp_migrated', '1'); } catch (e2) {}
+      }
+    })();
     try {
       var t = localStorage.getItem('vp_theme');
       if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
